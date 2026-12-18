@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(220, 206, 196, 0.45) 25%,
+      rgba(255, 248, 243, 0.85) 50%,
+      rgba(220, 206, 196, 0.45) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmerMove 1.4s ease-in-out infinite;
+  }
+
+  @keyframes shimmerMove {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .ios-spring {
+    transition: all 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
